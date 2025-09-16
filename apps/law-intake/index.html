@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>LegalFlow - Asistente de Intake Legal</title>
+    <meta
+      name="description"
+      content="Landing page para captar prospectos de firmas legales y automatizar su intake con LegalFlow."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        color-scheme: light;
+        --background: radial-gradient(circle at top, #f8f9ff 0%, #eef1ff 45%, #ffffff 100%);
+        --primary: #3740ff;
+        --primary-dark: #1b24c7;
+        --text: #1d1f2b;
+        --muted: #5f6b87;
+        --surface: rgba(255, 255, 255, 0.85);
+        --shadow: 0 20px 40px rgba(17, 24, 39, 0.12);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI',
+          sans-serif;
+        background: var(--background);
+        color: var(--text);
+        line-height: 1.6;
+      }
+
+      header {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 32px 24px 16px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-weight: 700;
+        color: var(--text);
+        text-decoration: none;
+        font-size: 1.1rem;
+      }
+
+      .brand-logo {
+        width: 44px;
+        height: 44px;
+        border-radius: 14px;
+        background: linear-gradient(135deg, var(--primary), #8b5cf6);
+        display: grid;
+        place-items: center;
+        color: #fff;
+        font-size: 1.2rem;
+        font-weight: 700;
+      }
+
+      .cta-header {
+        padding: 12px 20px;
+        border-radius: 999px;
+        border: 1px solid rgba(55, 64, 255, 0.18);
+        background: rgba(55, 64, 255, 0.08);
+        color: var(--primary);
+        font-weight: 600;
+        text-decoration: none;
+        transition: background 0.2s ease, transform 0.2s ease;
+      }
+
+      .cta-header:hover {
+        background: rgba(55, 64, 255, 0.15);
+        transform: translateY(-1px);
+      }
+
+      .hero {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 24px 24px 80px;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 56px;
+        align-items: center;
+      }
+
+      .hero-copy h1 {
+        font-size: clamp(2.5rem, 4vw, 3.4rem);
+        line-height: 1.1;
+        margin-bottom: 16px;
+      }
+
+      .hero-copy p {
+        font-size: 1.1rem;
+        color: var(--muted);
+        margin-bottom: 32px;
+      }
+
+      .bullet-points {
+        display: grid;
+        gap: 18px;
+        margin-bottom: 40px;
+      }
+
+      .bullet {
+        display: flex;
+        align-items: flex-start;
+        gap: 16px;
+        background: var(--surface);
+        border-radius: 14px;
+        padding: 16px 20px;
+        box-shadow: 0 8px 24px rgba(55, 64, 255, 0.08);
+      }
+
+      .bullet-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 12px;
+        background: rgba(55, 64, 255, 0.12);
+        display: grid;
+        place-items: center;
+        color: var(--primary);
+        font-weight: 700;
+        font-size: 1.2rem;
+      }
+
+      .form-card {
+        background: var(--surface);
+        border-radius: 20px;
+        padding: 32px;
+        box-shadow: var(--shadow);
+        backdrop-filter: blur(14px);
+      }
+
+      form {
+        display: grid;
+        gap: 20px;
+      }
+
+      label {
+        font-weight: 600;
+        display: block;
+        margin-bottom: 8px;
+      }
+
+      input,
+      textarea,
+      select {
+        width: 100%;
+        border: 1px solid rgba(30, 41, 59, 0.12);
+        border-radius: 12px;
+        padding: 14px 16px;
+        font-size: 1rem;
+        font-family: inherit;
+        transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        background: rgba(255, 255, 255, 0.85);
+      }
+
+      input:focus,
+      textarea:focus,
+      select:focus {
+        outline: none;
+        border-color: var(--primary);
+        box-shadow: 0 0 0 3px rgba(55, 64, 255, 0.16);
+      }
+
+      textarea {
+        min-height: 120px;
+        resize: vertical;
+      }
+
+      .grid-2 {
+        display: grid;
+        gap: 20px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .checkbox-field {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+      }
+
+      .checkbox-field input[type='checkbox'] {
+        width: auto;
+        margin-top: 4px;
+      }
+
+      .checkbox-field label {
+        margin-bottom: 0;
+      }
+
+      .submit-button {
+        background: linear-gradient(135deg, var(--primary), #7c3aed);
+        border: none;
+        color: #fff;
+        font-weight: 600;
+        font-size: 1.05rem;
+        padding: 16px;
+        border-radius: 14px;
+        cursor: pointer;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+        box-shadow: 0 14px 30px rgba(55, 64, 255, 0.28);
+      }
+
+      .submit-button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 16px 34px rgba(55, 64, 255, 0.35);
+      }
+
+      .submit-button:focus {
+        outline: none;
+        box-shadow: 0 0 0 4px rgba(124, 58, 237, 0.2);
+      }
+
+      .assurance {
+        font-size: 0.9rem;
+        color: var(--muted);
+        text-align: center;
+      }
+
+      .testimonials {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 0 24px 96px;
+        display: grid;
+        gap: 28px;
+      }
+
+      .testimonials h2 {
+        font-size: clamp(2rem, 3vw, 2.6rem);
+        margin-bottom: 12px;
+        text-align: center;
+      }
+
+      .testimonial-grid {
+        display: grid;
+        gap: 24px;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      }
+
+      .testimonial-card {
+        background: rgba(255, 255, 255, 0.92);
+        border-radius: 18px;
+        padding: 24px;
+        box-shadow: 0 14px 40px rgba(15, 23, 42, 0.12);
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+      }
+
+      .testimonial-card blockquote {
+        margin: 0;
+        font-size: 1rem;
+        color: var(--muted);
+      }
+
+      .testimonial-author {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .author-avatar {
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #7c3aed, #22d3ee);
+        color: #fff;
+        display: grid;
+        place-items: center;
+        font-weight: 700;
+      }
+
+      .metrics {
+        display: flex;
+        gap: 24px;
+        flex-wrap: wrap;
+      }
+
+      .metric {
+        background: rgba(55, 64, 255, 0.08);
+        border-radius: 14px;
+        padding: 16px 20px;
+        flex: 1 1 160px;
+        text-align: center;
+      }
+
+      .metric strong {
+        display: block;
+        font-size: 1.6rem;
+        color: var(--primary);
+      }
+
+      footer {
+        text-align: center;
+        padding: 48px 24px;
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+
+      footer a {
+        color: var(--primary);
+        font-weight: 600;
+        text-decoration: none;
+      }
+
+      @media (max-width: 960px) {
+        header {
+          flex-direction: column;
+          gap: 16px;
+        }
+
+        .cta-header {
+          width: 100%;
+          text-align: center;
+        }
+
+        .hero {
+          grid-template-columns: 1fr;
+        }
+
+        .grid-2 {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 640px) {
+        header {
+          padding: 24px 18px 0;
+        }
+
+        .hero {
+          padding: 16px 18px 60px;
+        }
+
+        .form-card {
+          padding: 24px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <a href="#" class="brand" aria-label="LegalFlow">
+        <span class="brand-logo">LF</span>
+        LegalFlow Intake
+      </a>
+      <a class="cta-header" href="#contacto">Agenda una demo</a>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <div class="metrics">
+            <div class="metric">
+              <strong>+60%</strong>
+              Más casos calificados
+            </div>
+            <div class="metric">
+              <strong>-40 h</strong>
+              Menos tareas manuales/mes
+            </div>
+            <div class="metric">
+              <strong>24/7</strong>
+              Atención inmediata
+            </div>
+          </div>
+          <h1>
+            Automatiza el intake de tu firma legal y convierte más prospectos en clientes.
+          </h1>
+          <p>
+            LegalFlow combina IA conversacional con workflows hechos a medida para captar,
+            calificar y agendar a tus leads sin intervención manual.
+          </p>
+          <div class="bullet-points">
+            <div class="bullet">
+              <div class="bullet-icon">1</div>
+              <div>
+                <strong>Captura omnicanal.</strong> Conecta web, WhatsApp y llamadas para que
+                ningún prospecto se pierda.
+              </div>
+            </div>
+            <div class="bullet">
+              <div class="bullet-icon">2</div>
+              <div>
+                <strong>Calificación inteligente.</strong> Preguntas dinámicas según tipo de caso y
+                urgencia.
+              </div>
+            </div>
+            <div class="bullet">
+              <div class="bullet-icon">3</div>
+              <div>
+                <strong>Integración total.</strong> Sincroniza con tu CRM y agenda para cerrar más
+                rápido.
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="form-card" id="contacto">
+          <h2>Solicita una demo</h2>
+          <p>Comparte tus datos y te contactamos en menos de 24 h.</p>
+          <form action="https://example.com/api/contact" method="post">
+            <div class="grid-2">
+              <div>
+                <label for="nombre">Nombre completo</label>
+                <input
+                  type="text"
+                  id="nombre"
+                  name="nombre"
+                  placeholder="María Pérez"
+                  autocomplete="name"
+                  required
+                />
+              </div>
+              <div>
+                <label for="firma">Firma / Empresa</label>
+                <input
+                  type="text"
+                  id="firma"
+                  name="firma"
+                  placeholder="Pérez & Asociados"
+                  autocomplete="organization"
+                />
+              </div>
+            </div>
+            <div class="grid-2">
+              <div>
+                <label for="email">Correo electrónico</label>
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  placeholder="maria@firma.com"
+                  autocomplete="email"
+                  required
+                />
+              </div>
+              <div>
+                <label for="telefono">Teléfono</label>
+                <input
+                  type="tel"
+                  id="telefono"
+                  name="telefono"
+                  placeholder="+52 55 1234 5678"
+                  autocomplete="tel"
+                  required
+                />
+              </div>
+            </div>
+            <div>
+              <label for="servicio">Principal necesidad</label>
+              <select id="servicio" name="servicio" required>
+                <option value="">Selecciona una opción</option>
+                <option value="captacion">Captación de leads</option>
+                <option value="calificacion">Calificación automatizada</option>
+                <option value="agendado">Agendado de consultas</option>
+                <option value="integraciones">Integraciones con CRM</option>
+                <option value="otro">Otro</option>
+              </select>
+            </div>
+            <div>
+              <label for="mensaje">Cuéntanos sobre tu operación actual</label>
+              <textarea
+                id="mensaje"
+                name="mensaje"
+                placeholder="¿Cómo gestionan hoy el intake de clientes? ¿Qué les gustaría automatizar?"
+              ></textarea>
+            </div>
+            <div>
+              <label for="tamanio">Tamaño de tu equipo</label>
+              <select id="tamanio" name="tamanio">
+                <option value="">Selecciona una opción</option>
+                <option value="1-3">1 - 3 abogados</option>
+                <option value="4-10">4 - 10 abogados</option>
+                <option value="11-30">11 - 30 abogados</option>
+                <option value="31+">Más de 30 abogados</option>
+              </select>
+            </div>
+            <div class="checkbox-field">
+              <input
+                type="checkbox"
+                id="acuerdo"
+                name="acuerdo"
+                value="aceptado"
+                required
+              />
+              <label for="acuerdo">
+                Acepto ser contactado por LegalFlow y confirmo que he leído el
+                <a href="#" rel="noopener">aviso de privacidad</a>.
+              </label>
+            </div>
+            <button type="submit" class="submit-button">Quiero mi demo</button>
+            <p class="assurance">Nunca compartimos tus datos con terceros.</p>
+          </form>
+        </div>
+      </section>
+
+      <section class="testimonials">
+        <h2>Firmas que ya confían en LegalFlow</h2>
+        <p style="text-align: center; color: var(--muted); margin: 0 auto 32px; max-width: 640px;">
+          Implementamos tu asistente en menos de 7 días y medimos resultados desde el primer mes.
+          Esto es lo que dicen nuestros clientes:
+        </p>
+        <div class="testimonial-grid">
+          <article class="testimonial-card">
+            <blockquote>
+              “Automatizamos la primera llamada con LegalFlow y ahora el 70% de los leads llega
+              calificado a nuestra agenda. El equipo duerme más tranquilo.”
+            </blockquote>
+            <div class="testimonial-author">
+              <div class="author-avatar">AV</div>
+              <div>
+                <strong>Ana Valdés</strong>
+                <div>Directora, Valdés & Torres</div>
+              </div>
+            </div>
+          </article>
+          <article class="testimonial-card">
+            <blockquote>
+              “Integraron el intake con nuestro CRM en horas. Tenemos reportes semanales y los socios
+              pueden dar seguimiento sin perseguir correos.”
+            </blockquote>
+            <div class="testimonial-author">
+              <div class="author-avatar">JR</div>
+              <div>
+                <strong>Jorge Ramírez</strong>
+                <div>Socia principal, Ramírez Legal</div>
+              </div>
+            </div>
+          </article>
+          <article class="testimonial-card">
+            <blockquote>
+              “LegalFlow nos permitió captar consultas 24/7 y programarlas directo con el abogado
+              correcto. Incrementamos 2x las conversiones en un trimestre.”
+            </blockquote>
+            <div class="testimonial-author">
+              <div class="author-avatar">LC</div>
+              <div>
+                <strong>Laura Castañeda</strong>
+                <div>Head of Operations, Castañeda Group</div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      © <span id="anio"></span> LegalFlow. Construido por tu agencia de IA de confianza.
+    </footer>
+
+    <script>
+      const yearEl = document.getElementById('anio');
+      if (yearEl) {
+        yearEl.textContent = new Date().getFullYear();
+      }
+    </script>
+  </body>
+</html>
